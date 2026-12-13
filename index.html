@@ -5528,7 +5528,7 @@ window.LIQI_MODELS = {"hero": "Z2xURgIAAAAIpgUALMIBAEpTT057ImFzc2V0Ijp7ImNvcHlya
       model: "hero", tint: 0xB76E79, scale: 0.9, hunch: 0.0,
       note: "背门而坐，近庖厨之口：传菜、应门、结账之役皆属之。举箸最末，离席最先告请。" }
   ];
-  var ROUND_A = { zhuwei: 0, zhubin: 45, fubin: 315, pei1: 90, pei2: 270, pei3: 135, pei4: 225, mozuo: 180 };
+  var ROUND_A = { zhuwei: 0, zhubin: 45, fubin: 315, pei1: 90, pei2: 270, pei3: 135, pei4: 225, mozuo: 172 };
   var SQUARE_P = {
     zhuwei: [-0.5, -1.15], zhubin: [0.5, -1.15],
     fubin: [-1.15, -0.5], pei1: [1.15, -0.5],
@@ -5706,7 +5706,9 @@ window.LIQI_MODELS = {"hero": "Z2xURgIAAAAIpgUALMIBAEpTT057ImFzc2V0Ijp7ImNvcHlya
       var root = gltf.scene;
       root.traverse(function (o) {
         if (o.isMesh) {
+          o.frustumCulled = false;
           o.material = o.material.clone();
+          o.material.side = THREE.DoubleSide;
           o.material.color = new THREE.Color(s.tint).lerp(new THREE.Color(0xffffff), 0.35);
           o.material.roughness = 0.85;
         }
